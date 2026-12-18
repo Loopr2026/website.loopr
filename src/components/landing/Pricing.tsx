@@ -74,7 +74,7 @@ function centerFeatured(plans: Plan[]): Plan[] {
 }
 
 export function Pricing() {
-  const [vehicle, setVehicle] = useState<VehicleType>("suv");
+  const [vehicle, setVehicle] = useState<VehicleType>("5-seater");
 
   const visibleSubscriptions = centerFeatured(
     subscriptionPlans.filter((p) => p.prices[vehicle] !== null)
@@ -110,6 +110,12 @@ export function Pricing() {
         ))}
       </div>
 
+      <div className="mt-6">
+        <span className="inline-block rounded-full bg-gold/15 px-4 py-2 text-[13px] font-bold text-kicker-brown">
+          GST waiver offer for the first 500 subscribers
+        </span>
+      </div>
+
       {visibleSubscriptions.length > 0 && (
         <div className="mt-10 flex flex-wrap justify-center gap-5">
           {visibleSubscriptions.map((plan) => (
@@ -117,6 +123,8 @@ export function Pricing() {
           ))}
         </div>
       )}
+
+      <p className="mt-6 text-xs text-muted">Prices are exclusive of GST.</p>
     </div>
   );
 }

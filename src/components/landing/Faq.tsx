@@ -10,7 +10,7 @@ const initialFaqs = [
   },
   {
     q: "Which societies do you serve?",
-    a: "We're live in 60+ gated communities across Bangalore, Gurugram and Pune, with new societies onboarding every month. Check the app to see if yours is covered.",
+    a: "We're currently operating in Noida and launching soon in Bengaluru and Gurugram, with new societies onboarding every month. Express your interest and we'll confirm whether yours is covered.",
     open: false,
   },
   {
@@ -30,7 +30,7 @@ const initialFaqs = [
   },
   {
     q: "What's the difference between on-demand and subscription plans?",
-    a: "On-demand (Insta Basic/Pro) is pay-per-wash for one-off needs. Subscriptions bundle a set number of washes each month at a lower per-wash price, with priority scheduling.",
+    a: "On-demand (Insta Exterior/Pro) is pay-per-service for one-off needs. Subscriptions are monthly plans with 2 or 4 interior deep cleans plus a free daily exterior clean.",
     open: false,
   },
   {

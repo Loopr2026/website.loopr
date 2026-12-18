@@ -4,7 +4,7 @@ const cards = [
   {
     quote:
       "No more babysitting a random washer at 6 AM. Book a wash, get photos when it's done, and your car is spotless before you've had your coffee.",
-    tag: "Insta Basic & Pro",
+    tag: "Insta Exterior & Pro",
     role: "Resident",
     Icon: HouseIcon,
   },
@@ -18,7 +18,7 @@ const cards = [
   {
     quote:
       "Machine polish and ceramic-safe products on every visit — the standard you'd expect from a detailing studio, delivered at your parking spot.",
-    tag: "Concierge",
+    tag: "Subscription",
     role: "Subscriber",
     Icon: CarIcon,
   },

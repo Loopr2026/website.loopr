@@ -2,10 +2,11 @@
 
 import { useState } from "react";
 import Image from "next/image";
+import Link from "next/link";
 import { onDemandPlans, vehicleTypes } from "@/lib/pricingData";
 
 const planImages: Record<string, string> = {
-  "insta-basic": "/insta-basic.jpg",
+  "insta-exterior": "/insta-basic.jpg",
   "insta-pro": "/insta-pro.jpg",
 };
 
@@ -53,7 +54,7 @@ export function Services() {
           <div className="flex min-h-[480px] flex-col justify-center rounded-[20px] bg-white p-8">
             <div className="flex items-center gap-3">
               <div className="flex h-10 w-10 items-center justify-center rounded-[10px] bg-gold font-bold text-ink">
-                {plan.name === "Insta Basic" ? "B" : "P"}
+                {plan.name.split(" ")[1][0]}
               </div>
               <span className="text-[14px] font-bold uppercase tracking-wide text-kicker-brown">
                 {plan.tagline}
@@ -67,20 +68,34 @@ export function Services() {
               ))}
             </div>
 
-            <div className="mt-6 grid grid-cols-3 gap-2">
+            <div className="mt-6 grid grid-cols-2 gap-2">
               {vehicleTypes.map((v) => {
                 const price = plan.prices[v.id];
                 if (price === null) return <div key={v.id} />;
+                const strike = plan.strikePrices?.[v.id];
                 return (
-                  <div key={v.id} className="rounded-xl border border-ink/15 px-3 py-2.5 text-center text-xs text-ink">
+                  <Link
+                    key={v.id}
+                    href={`/book?plan=${plan.id}&vehicleType=${v.id}`}
+                    className="group rounded-xl border border-ink/15 px-3 py-2.5 text-center text-xs text-ink transition-colors hover:border-gold hover:bg-gold/5"
+                  >
                     <div className="font-semibold uppercase tracking-wide text-body">
                       {v.label}
                     </div>
-                    <div className="mt-1 font-serif text-lg">₹{price}</div>
-                  </div>
+                    <div className="mt-1 font-serif text-lg">
+                      {strike && (
+                        <span className="mr-2 text-base text-muted line-through">₹{strike}</span>
+                      )}
+                      ₹{price}
+                    </div>
+                    <div className="mt-1 text-[11px] font-semibold text-kicker-brown opacity-0 transition-opacity group-hover:opacity-100">
+                      Book now →
+                    </div>
+                  </Link>
                 );
               })}
             </div>
+            <p className="mt-3 text-xs text-muted">Prices are exclusive of GST.</p>
           </div>
         </div>
       </div>

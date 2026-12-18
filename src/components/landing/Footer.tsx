@@ -27,8 +27,7 @@ const columns = [
   {
     title: "Contact",
     links: [
-      { href: "tel:+919990950025", label: "+91 99909 50025" },
-      { href: "tel:+911204253203", label: "0120-4253203" },
+      { href: "tel:+919990870058", label: "+91 99908 70058" },
       { href: "mailto:help@getloopr.in", label: "help@getloopr.in" },
     ],
   },

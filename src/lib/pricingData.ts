@@ -1,9 +1,8 @@
-export type VehicleType = "hatchback" | "suv" | "premium";
+export type VehicleType = "5-seater" | "7-seater";
 
 export const vehicleTypes: { id: VehicleType; label: string }[] = [
-  { id: "hatchback", label: "Hatchback & Sedan" },
-  { id: "suv", label: "SUV" },
-  { id: "premium", label: "Premium Cars" },
+  { id: "5-seater", label: "5 Seater" },
+  { id: "7-seater", label: "7 Seater" },
 ];
 
 export type Plan = {
@@ -12,18 +11,20 @@ export type Plan = {
   tagline: string;
   description?: string;
   prices: Record<VehicleType, number | null>;
+  /** Original price to show struck through next to the current price. */
+  strikePrices?: Partial<Record<VehicleType, number>>;
   features: string[];
   featured?: boolean;
 };
 
 export const onDemandPlans: Plan[] = [
   {
-    id: "insta-basic",
-    name: "Insta Basic",
+    id: "insta-exterior",
+    name: "Insta Exterior",
     tagline: "Quick exterior refresh",
     description:
       "pH-neutral shampoo wash and rinse that lifts dirt and grit without touching your paint — done in 20 minutes.",
-    prices: { hatchback: 99, suv: 149, premium: null },
+    prices: { "5-seater": 199, "7-seater": 199 },
     features: [
       "pH-neutral shampoo wash",
       "Jet spray rinse",
@@ -35,15 +36,18 @@ export const onDemandPlans: Plan[] = [
   {
     id: "insta-pro",
     name: "Insta Pro",
-    tagline: "Exterior + interior essentials",
+    tagline: "Complete inside-and-out care",
     description:
-      "Everything in Insta Basic, plus a full interior vacuum and dashboard treatment for a showroom-fresh cabin.",
-    prices: { hatchback: 349, suv: 499, premium: 999 },
+      "A full refresh in one visit: shampoo wash outside, a machine-assisted deep clean inside, and the finishing touches.",
+    prices: { "5-seater": 499, "7-seater": 699 },
+    strikePrices: { "7-seater": 799 },
     features: [
-      "Everything in Insta Basic",
-      "Interior vacuum & wipe-down",
-      "Dash foam treatment",
-      "Tyre pressure check and air fill",
+      "Exterior wash with shampoo",
+      "Interior deep clean with machines",
+      "Body polish",
+      "Tyre polish",
+      "Tyre inflator",
+      "Car perfume",
       "Photo report before and after service",
     ],
   },
@@ -51,52 +55,23 @@ export const onDemandPlans: Plan[] = [
 
 export const subscriptionPlans: Plan[] = [
   {
-    id: "daily-pro",
-    name: "Daily Pro",
-    tagline: "24 Insta Basic + 2 Insta Pro / month",
-    prices: { hatchback: 749, suv: 949, premium: null },
-    featured: true,
+    id: "sub-2-deep-cleans",
+    name: "2 Deep Cleans",
+    tagline: "Monthly subscription",
+    prices: { "5-seater": 999, "7-seater": 1199 },
     features: [
-      "24 Insta Basic washes / month",
-      "2 Insta Pro visits / month",
-      "Priority daily slots",
-      "Photo report after every wash",
+      "2 interior deep cleans a month",
+      "Free daily exterior clean",
     ],
   },
   {
-    id: "smart-clean",
-    name: "Smart Clean",
-    tagline: "12 Insta Basic + 2 Insta Pro / month",
-    prices: { hatchback: 549, suv: 749, premium: null },
+    id: "sub-4-deep-cleans",
+    name: "4 Deep Cleans",
+    tagline: "Monthly subscription",
+    prices: { "5-seater": 1199, "7-seater": 1499 },
     features: [
-      "12 Insta Basic washes / month",
-      "2 Insta Pro visits / month",
-      "Skip-a-week flexibility",
-      "Photo report after every wash",
-    ],
-  },
-  {
-    id: "weekly-shine",
-    name: "Weekly Shine",
-    tagline: "4 Insta Basic + 1 Insta Pro / month",
-    prices: { hatchback: 449, suv: 599, premium: null },
-    features: [
-      "4 Insta Basic washes / month",
-      "1 Insta Pro visit / month",
-      "Ideal for once-a-week cars",
-      "Skip-a-week flexibility",
-    ],
-  },
-  {
-    id: "concierge",
-    name: "Concierge",
-    tagline: "Enthusiast-grade, dedicated specialist",
-    prices: { hatchback: null, suv: null, premium: 2499 },
-    features: [
-      "Unlimited Insta Basic washes",
-      "Quarterly machine polish",
-      "Dedicated Loopr specialist",
-      "24/7 concierge over WhatsApp",
+      "4 interior deep cleans a month",
+      "Free daily exterior clean",
     ],
   },
 ];
